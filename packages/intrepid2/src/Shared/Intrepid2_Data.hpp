@@ -139,6 +139,8 @@ public:
     KOKKOS_INLINE_FUNCTION
     int getUnderlyingViewExtent(const int &dim) const
     {
+      if (dataRank_ <= dim)
+        return -1;
       switch (dataRank_)
       {
         case 1: return get_fixed_view<View1>(underlyingView_).extent_int(dim);
